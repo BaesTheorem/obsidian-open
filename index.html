@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Open in Obsidian</title>
+<style>body{font:16px system-ui,sans-serif;margin:3rem;color:#222}a{color:#7c3aed}</style>
+<p id="m">Add the note after the #, for example <code>#vault=MyVault&amp;file=Folder%2FNote</code>.</p>
+<script>
+// The note path rides in the fragment, which the browser never sends to the server.
+// Only obsidian://open is built, so the page cannot send a visitor to any other site.
+var q = location.hash.slice(1);
+if (q) {
+  var url = "obsidian://open?" + q;
+  var m = document.getElementById("m");
+  m.textContent = "";
+  var a = document.createElement("a");
+  a.href = url;
+  a.textContent = "Open the note in Obsidian";
+  m.appendChild(a);
+  location.replace(url);
+}
+</script>
